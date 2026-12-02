@@ -2,3 +2,15 @@
 *{
     box-sizing: border-box;
 }
+
+body{
+    font-family: 'Courier New', Courier, monospace;
+    text-align:center;
+    overflow: hidden;
+    margin: 0;
+}
+
+h3{
+    margin-bottom: 0;
+    text-align: center;
+}
