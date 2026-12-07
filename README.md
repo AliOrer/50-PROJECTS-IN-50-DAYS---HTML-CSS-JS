@@ -9,7 +9,7 @@ yakında başlayacağım bu seriye...
 
 <!-- CATALOG:START -->
 
-**Total Projects:** `18` · **Total Files:** `52` · **Total Lines:** `2,045` · **Last Audit:** `07.12.2026 18:14 (TSI)`
+**Total Projects:** `18` · **Total Files:** `53` · **Total Lines:** `2,091` · **Last Audit:** `07.12.2026 18:17 (TSI)`
 
 | Project | Files | Lines | Audit Status |
 | :--- | :--- | :---: | :--- |
@@ -17,7 +17,7 @@ yakında başlayacağım bu seriye...
 | [**10- custom-range-slider**](./10-%20custom-range-slider/) | 0 HTML · 1 CSS · 1 JS | `92` | ⚠️ No README |
 | [**11- dad-jokes**](./11-%20dad-jokes/) | 1 HTML · 1 CSS · 1 JS | `106` | ✅ Clean |
 | [**12- double-click-heart**](./12-%20double-click-heart/) | 1 HTML · 1 CSS · 1 JS | `114` | ✅ Clean |
-| [**13- double-vertical-slider**](./13-%20double-vertical-slider/) | 0 HTML · 1 CSS · 1 JS | `128` | ✅ Clean |
+| [**13- double-vertical-slider**](./13-%20double-vertical-slider/) | 1 HTML · 1 CSS · 1 JS | `174` | ✅ Clean |
 | [**14- drag-n-drop**](./14-%20drag-n-drop/) | 1 HTML · 1 CSS · 1 JS | `109` | ✅ Clean |
 | [**15- drawing-app**](./15-%20drawing-app/) | 1 HTML · 1 CSS · 1 JS | `154` | ✅ Clean |
 | [**16- drink-water**](./16-%20drink-water/) | 1 HTML · 1 CSS · 1 JS | `14` | ✅ Clean |
