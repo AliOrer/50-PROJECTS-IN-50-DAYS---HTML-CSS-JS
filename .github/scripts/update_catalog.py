@@ -4,7 +4,15 @@ import urllib.parse
 from datetime import datetime, timedelta, timezone
 
 IGNORE_DIRS = {".git", ".github", "node_modules", "__pycache__", ".vscode"}
-TARGET_EXTS = {".html", ".css", ".js"}
+EXT_ORDER = [".html", ".css", ".js", ".py", ".c", ".cpp"]
+EXT_LABELS = {
+    ".html": "HTML",
+    ".css": "CSS",
+    ".js": "JS",
+    ".py": "PY",
+    ".c": "C",
+    ".cpp": "C++",
+}
 
 tsi = timezone(timedelta(hours=3))
 now_str = datetime.now(tsi).strftime("%d.%m.%Y %H:%M (TSI)")
@@ -17,7 +25,7 @@ for entry in sorted(os.listdir(".")):
     if not os.path.isdir(entry) or entry in IGNORE_DIRS or entry.startswith("."):
         continue
 
-    counts = {".html": 0, ".css": 0, ".js": 0}
+    counts = {ext: 0 for ext in EXT_ORDER}
     proj_lines = 0
     has_readme = False
     missing_title = False
@@ -32,7 +40,7 @@ for entry in sorted(os.listdir(".")):
                 continue
 
             ext = os.path.splitext(fname)[1].lower()
-            if ext in TARGET_EXTS:
+            if ext in counts:
                 counts[ext] += 1
                 total_files += 1
                 try:
@@ -60,16 +68,19 @@ for entry in sorted(os.listdir(".")):
     issues = []
     if not has_readme:
         issues.append("No README")
-    if missing_title:
-        issues.append("No `<title>`")
-    if missing_viewport:
-        issues.append("No `viewport`")
-    if missing_alt:
-        issues.append("Missing `alt`")
+    if counts[".html"] > 0:
+        if missing_title:
+            issues.append("No `<title>`")
+        if missing_viewport:
+            issues.append("No `viewport`")
+        if missing_alt:
+            issues.append("Missing `alt`")
 
     status = "✅ Clean" if not issues else "⚠️ " + ", ".join(issues)
     encoded = urllib.parse.quote(entry)
-    files_summary = f"{counts['.html']} HTML · {counts['.css']} CSS · {counts['.js']} JS"
+    files_summary = " · ".join(
+        f"{counts[ext]} {EXT_LABELS[ext]}" for ext in EXT_ORDER if counts[ext] > 0
+    )
     projects.append(f"| [**{entry}**](./{encoded}/) | {files_summary} | `{proj_lines}` | {status} |")
 
 table_header = (
